@@ -110,7 +110,7 @@ def _show_comparison_results():
     )
     if st.button("Use for prediction", icon=":material/arrow_forward:"):
         _set_active_model(chosen, fitted[chosen])
-        st.session_state["current_page"] = "4. Prediction"
+        st.session_state["current_step"] = 4
         st.rerun()
 
     info_box(f"Recommended: **{best}** (highest F1 on the test set).")

@@ -55,6 +55,10 @@ def render():
         except Exception:
             st.error("Prediction failed. Check your inputs.")
 
+    if st.button("Upload a new file", icon=":material/upload_file:", use_container_width=True, type="secondary"):
+        st.session_state.clear()
+        st.rerun()
+
 
 def _build_input_form(feature_cols, le_map, df_raw) -> dict:
     values = {}

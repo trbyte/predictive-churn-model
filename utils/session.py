@@ -9,7 +9,7 @@ from utils.constants import PAGES
 
 def init_session_state():
     defaults = {
-        "current_page":         PAGES[0],
+        "current_step":         1,
         "df_raw":               None,
         "upload_file_id":       None,
         "upload_filename":      None,
@@ -35,6 +35,7 @@ def init_session_state():
         "trained_models":       {},
         "comparison_done":      False,
         "best_model_name":      None,
+        "_show_step_warning":   False,
     }
 
     for key, default_value in defaults.items():
