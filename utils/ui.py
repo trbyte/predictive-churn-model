@@ -42,10 +42,6 @@ def apply_styles():
         }
 
         section[data-testid="stSidebar"] {
-<<<<<<< HEAD
-            background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
-            border-right: 1px solid var(--sidebar-border);
-=======
             background-color: var(--sidebar);
             border-right: 1px solid var(--sidebar-border);
             width: 360px !important;
@@ -69,7 +65,6 @@ def apply_styles():
         section[data-testid="stSidebar"] > div {
             padding-top: 0rem !important;
             margin-top: 0rem !important;
->>>>>>> fd0abe0bce41a53b518f3fe087e3e92d9b02d02c
         }
 
         section[data-testid="stSidebar"] h1,

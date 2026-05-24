@@ -31,6 +31,12 @@ step_progress_bar()
 
 # ── Route to the active step ────────────────────────────────────────────────
 if current_step == 1:
+    # Show the problem definition panel above the upload form on Step 1
+    from views.problem_definition import render as render_problem
+    with st.expander("Problem Definition — Read before uploading", expanded=False):
+        render_problem()
+    st.markdown("<br>", unsafe_allow_html=True)
+
     from views.dataset_overview import render
     render()
 

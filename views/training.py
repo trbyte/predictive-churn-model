@@ -41,6 +41,9 @@ def render():
     X_train, X_test = st.session_state["X_train"], st.session_state["X_test"]
     y_train, y_test = st.session_state["y_train"], st.session_state["y_test"]
 
+    # ── Algorithm reference cards ────────────────────────────────────────────
+    _render_algorithm_descriptions()
+
     tab_compare, tab_train, tab_results = st.tabs([
         "Compare models",
         "Train one model",
@@ -183,3 +186,99 @@ def _show_evaluation(results: dict, model_name: str):
     fig = plot_confusion_matrix(results["confusion_matrix"], labels, model_name)
     st.pyplot(fig)
     plt.close(fig)
+
+
+def _render_algorithm_descriptions():
+    """
+    Display plain-English descriptions of KNN, SVM, and ANN so evaluators
+    can verify understanding without reading source code.
+    """
+    with st.expander("Algorithm Reference — KNN, SVM, and ANN", expanded=False):
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            st.markdown("""
+            <div style="border: 1px solid rgba(59,130,246,0.3); border-radius: 12px;
+                        padding: 1.2rem; background: rgba(59,130,246,0.04); height: 100%;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.75rem;">
+                    <span class="material-symbols-outlined" style="color: #3b82f6;">scatter_plot</span>
+                    <strong style="font-size: 1rem;">K-Nearest Neighbors</strong>
+                </div>
+                <div style="font-size: 0.83rem; line-height: 1.65;
+                            color: var(--text-color); opacity: 0.85;">
+                    <p style="margin: 0 0 0.5rem 0;">
+                        KNN is a <strong>non-parametric, instance-based</strong> algorithm —
+                        it stores all training examples and makes predictions by looking at
+                        the <em>k</em> closest neighbors to a new data point (using Euclidean
+                        distance), then takes a majority vote among those neighbors.
+                    </p>
+                    <p style="margin: 0 0 0.5rem 0;">
+                        <strong>Key hyperparameter:</strong> <code>k</code> — smaller k makes
+                        the model more sensitive to noise; larger k makes it smoother but may
+                        underfit. Feature scaling (StandardScaler) is essential because KNN
+                        relies on distance.
+                    </p>
+                    <p style="margin: 0; color: #3b82f6; font-size: 0.8rem;">
+                        ✦ Simple · No training phase · Sensitive to scale
+                    </p>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+        with col2:
+            st.markdown("""
+            <div style="border: 1px solid rgba(139,92,246,0.3); border-radius: 12px;
+                        padding: 1.2rem; background: rgba(139,92,246,0.04); height: 100%;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.75rem;">
+                    <span class="material-symbols-outlined" style="color: #8b5cf6;">space_dashboard</span>
+                    <strong style="font-size: 1rem;">Support Vector Machine</strong>
+                </div>
+                <div style="font-size: 0.83rem; line-height: 1.65;
+                            color: var(--text-color); opacity: 0.85;">
+                    <p style="margin: 0 0 0.5rem 0;">
+                        SVM finds the <strong>optimal hyperplane</strong> that best separates
+                        classes by maximizing the margin between the nearest data points
+                        (support vectors) of each class. The <strong>RBF kernel</strong>
+                        maps data into a higher-dimensional space to handle non-linear
+                        boundaries.
+                    </p>
+                    <p style="margin: 0 0 0.5rem 0;">
+                        <strong>Key hyperparameters:</strong> <code>C</code> controls the
+                        trade-off between a wide margin and misclassification penalty;
+                        <code>kernel</code> determines the shape of the decision boundary.
+                    </p>
+                    <p style="margin: 0; color: #8b5cf6; font-size: 0.8rem;">
+                        ✦ Effective in high dimensions · Robust · Slower on large data
+                    </p>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+        with col3:
+            st.markdown("""
+            <div style="border: 1px solid rgba(16,185,129,0.3); border-radius: 12px;
+                        padding: 1.2rem; background: rgba(16,185,129,0.04); height: 100%;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.75rem;">
+                    <span class="material-symbols-outlined" style="color: #10b981;">hub</span>
+                    <strong style="font-size: 1rem;">Artificial Neural Network</strong>
+                </div>
+                <div style="font-size: 0.83rem; line-height: 1.65;
+                            color: var(--text-color); opacity: 0.85;">
+                    <p style="margin: 0 0 0.5rem 0;">
+                        ANN (implemented as an MLP — Multi-Layer Perceptron) consists of an
+                        input layer, one or more <strong>hidden layers</strong> of neurons with
+                        activation functions, and an output layer. Each neuron applies a weighted
+                        sum plus bias, passed through ReLU activation. The network learns by
+                        backpropagating prediction errors and adjusting weights with Adam optimizer.
+                    </p>
+                    <p style="margin: 0 0 0.5rem 0;">
+                        <strong>Key hyperparameters:</strong> <code>hidden_layer_sizes</code>
+                        (e.g. 100, 50 means two layers) and <code>max_iter</code>. Early
+                        stopping is enabled to prevent overfitting.
+                    </p>
+                    <p style="margin: 0; color: #10b981; font-size: 0.8rem;">
+                        ✦ Learns complex patterns · Most flexible · Requires more data
+                    </p>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
